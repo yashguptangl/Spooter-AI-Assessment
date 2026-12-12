@@ -339,6 +339,15 @@ body {
   min-height: 0;
 }
 
+/* The risk-rules page embeds the map inside a regular content card rather
+   than the dashboard grid, so it needs an explicit height on desktop. */
+.risk-panel .map-area {
+  height: min(68vh, 680px);
+  min-height: 480px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
 .map-container {
   flex: 1;
   width: 100%;
