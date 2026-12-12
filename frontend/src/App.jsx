@@ -211,22 +211,6 @@ export default function App() {
             result={result}
             checkpointsEnabled={checkpointsEnabled}
             setCheckpointsEnabled={setCheckpointsEnabled}
-            mapProps={{
-              routes: result?.routes,
-              selectedRouteId,
-              onSelectRoute: setSelectedRouteId,
-              heatmap: result?.heatmap,
-              forecastHour,
-              setForecastHour,
-              isPlaying,
-              setIsPlaying,
-              showHeatmap,
-              setShowHeatmap,
-              previewOrigin,
-              previewDest,
-              departureTime: result?.departure_time,
-              setCheckpointsEnabled,
-            }}
           />
         ) : <>
         {/* Quick Statistics Strip — only show after a route analysis result exists. */}
