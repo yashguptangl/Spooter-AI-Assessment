@@ -1243,3 +1243,234 @@ body {
     padding: 0.55rem 0.75rem;
   }
 }
+
+/* Full responsive pass: preserve usable controls at every viewport width. */
+html, body, #root { min-width: 0; max-width: 100%; overflow-x: hidden; }
+button, input, select { max-width: 100%; }
+
+@media (max-width: 1280px) {
+  .saas-layout { grid-template-columns: 205px 1fr; }
+  .dashboard-grid { grid-template-columns: minmax(330px, 380px) minmax(0, 1fr); }
+  .top-navbar, .stats-strip { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (max-width: 1120px) {
+  .saas-layout { display: flex; flex-direction: column; min-height: 100vh; }
+  .nav-sidebar { min-height: 58px; width: 100%; flex: 0 0 auto; overflow-x: auto; }
+  .nav-links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+  .nav-item { white-space: nowrap; }
+  .main-workspace { min-height: calc(100vh - 58px); }
+}
+
+@media (max-width: 860px) {
+  .top-navbar { align-items: flex-start; gap: .75rem; }
+  .welcome-block { min-width: 0; }
+  .welcome-block h1 { font-size: .95rem; }
+  .welcome-block p { white-space: normal; }
+  .navbar-actions { flex-shrink: 0; }
+  .dashboard-grid { display: flex; flex-direction: column; min-height: 0; }
+  .planner-panel { max-height: none; }
+  .map-area { height: min(68vh, 620px); min-height: 420px; }
+  .risk-page { height: auto; min-height: calc(100vh - 58px); }
+}
+
+@media (max-width: 768px) {
+  .stats-strip { grid-template-columns: 1fr; gap: .5rem; padding: .5rem 1rem; }
+  .stat-card { padding: .45rem; gap: .35rem; }
+  .stat-label { font-size: .58rem; }
+  .stat-value { font-size: .7rem; }
+  .stat-icon { width: 24px; height: 24px; }
+  .planner-panel { padding: .6rem; gap: .5rem; }
+  .form-card { padding: .65rem; }
+  .route-card-header { gap: .3rem; }
+  .route-title { font-size: .78rem; }
+  .map-area { height: 60vh; min-height: 360px; }
+  .risk-page { padding: .8rem; }
+  .risk-page h2 { font-size: 1.2rem; }
+  .risk-panel { padding: .6rem; border-radius: 10px; }
+  .risk-table { min-width: 500px; font-size: .7rem; }
+  .landing-header { padding: .7rem .8rem; }
+  .landing-nav { gap: .3rem; }
+  .landing-nav a { display: none; }
+  .landing-hero { padding: 2.5rem .8rem 1.5rem; }
+  .hero-sub { font-size: .85rem; }
+  .landing-section { padding: 1.5rem .8rem; }
+  .features-grid, .rules-grid, .steps-grid { grid-template-columns: 1fr; }
+  .landing-footer { padding: 1.5rem .8rem 1rem; }
+}
+
+@media (max-width: 640px) {
+  .nav-sidebar { padding: .55rem .7rem; gap: .6rem; }
+  .brand { flex: 0 0 auto; }
+  .nav-links { gap: .2rem; }
+  .nav-item { padding: .5rem .55rem; font-size: .76rem; }
+  .top-navbar { position: relative; flex-direction: row; align-items: flex-start; padding: .75rem; min-height: 74px; }
+  .welcome-block { padding-right: 6.5rem; }
+  .navbar-actions { position: absolute; top: .7rem; right: .75rem; width: auto; justify-content: flex-end; }
+  .stats-strip { gap: .5rem; padding: .55rem .65rem; }
+  .stat-card { padding: .5rem; gap: .45rem; min-width: 0; }
+  .stat-label { font-size: .62rem; }
+  .stat-value { font-size: .78rem; overflow-wrap: anywhere; }
+  .stat-icon { width: 28px; height: 28px; }
+  .planner-panel { padding: .7rem; gap: .7rem; }
+  .form-card { padding: .75rem; }
+  .route-card-header { align-items: flex-start; gap: .4rem; }
+  .route-title { font-size: .82rem; }
+  .badge-recommended { white-space: nowrap; }
+  .map-area { height: 70vh; min-height: 380px; }
+  .heatmap-bar { bottom: .4rem; width: calc(100% - .8rem); }
+  .heatmap-bar-top { align-items: flex-start; gap: .5rem; font-size: .7rem; }
+  .heatmap-controls { gap: .4rem; }
+  .legend-strip { gap: .4rem; font-size: .65rem; }
+  .map-checkpoint-toggle { top: 8px; left: 8px; font-size: .68rem; }
+  .risk-page { padding: 1rem .75rem 1.5rem; }
+  .risk-page h2 { font-size: 1.35rem; }
+  .risk-panel { padding: .8rem; border-radius: 11px; }
+  .risk-table { min-width: 580px; font-size: .74rem; }
+  .rule-list li { flex-direction: column; gap: .15rem; }
+  .risk-status-row { gap: .4rem; }
+  .risk-status-row strong { margin-right: .5rem; }
+  .risk-panel .map-area { min-height: 340px; height: 55vh; margin: 0 -.2rem; }
+  .landing-header { padding: .75rem 1rem; }
+  .landing-nav { gap: .5rem; }
+  .landing-nav a { display: none; }
+  .landing-hero { padding: 3rem 1rem 2.25rem; }
+  .hero-sub { font-size: .92rem; }
+  .landing-section { padding: 2rem 1rem; }
+  .features-grid, .rules-grid, .steps-grid { grid-template-columns: 1fr; }
+  .landing-footer { padding: 2rem 1rem 1.25rem; }
+}
+
+@media (max-width: 420px) {
+  .nav-sidebar { align-items: flex-start; }
+  .nav-links { width: 100%; }
+  .nav-item span { display: none; }
+  .nav-item { justify-content: center; min-width: 38px; }
+  .stats-strip { grid-template-columns: 1fr; }
+  .stat-card { align-items: flex-start; }
+  .theme-toggle { padding: .4rem .5rem; font-size: .7rem; }
+  .icon-btn { padding: .4rem .5rem; }
+  .top-navbar { min-height: 82px; }
+  .welcome-block { padding-right: 5.7rem; }
+  .map-area { min-height: 340px; }
+  .heatmap-bar-top label { max-width: 84px; }
+  .heatmap-controls span { min-width: 28px !important; }
+  .saas-layout { gap: 1rem; overflow-x: hidden; }
+}
+
+/* Landing page: fluid header, content sections and footer. */
+.landing-shell { width: 100%; min-width: 0; overflow-x: hidden; }
+.landing-header { gap: 1rem; min-height: 64px; }
+.landing-header > * { min-width: 0; }
+.landing-brand { flex: 0 0 auto; display: flex; align-items: center; white-space: nowrap; }
+.landing-nav { flex-wrap: wrap; justify-content: flex-end; }
+.landing-hero, .landing-section, .landing-footer { width: 100%; }
+.landing-hero h1 { max-width: 900px; margin-left: auto; margin-right: auto; }
+.landing-section { scroll-margin-top: 78px; }
+.section-title { line-height: 1.2; }
+.footer-brand-col { min-width: 0; }
+.footer-bottom span { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .landing-header { padding: .85rem 1.25rem; }
+  .landing-nav { gap: .7rem; }
+  .landing-hero { padding-top: 3.5rem; }
+  .landing-hero h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); }
+  .hero-sub { max-width: 600px; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 1.25rem; }
+}
+
+@media (max-width: 640px) {
+  .landing-header { align-items: center; padding: .7rem .85rem; }
+  .landing-header .brand { flex: 0 0 auto; }
+  .landing-nav { flex: 1; gap: .4rem; }
+  .landing-nav .theme-toggle { margin-left: auto; }
+  .landing-nav .btn-cta-sm { padding: .42rem .6rem; font-size: .72rem; }
+  .landing-hero { padding: 2.8rem .9rem 2rem; }
+  .hero-badge { font-size: .64rem; padding: .28rem .6rem; }
+  .landing-hero h1 { font-size: clamp(1.8rem, 9vw, 2.45rem); }
+  .hero-sub { font-size: .9rem; line-height: 1.55; }
+  .hero-actions { width: 100%; gap: .55rem; }
+  .btn-cta-lg, .btn-secondary-lg { width: 100%; justify-content: center; padding: .75rem 1rem; font-size: .88rem; }
+  .hero-metrics { gap: .45rem; margin-top: 1.5rem; }
+  .metric-pill { font-size: .68rem; padding: .3rem .55rem; }
+  .landing-section { padding: 1.8rem .9rem; }
+  .section-title { font-size: 1.25rem; margin-bottom: 1.1rem; }
+  .step-card, .feature-card, .rule-box { padding: 1rem; }
+  .feature-card p, .step-card p, .rule-box p { font-size: .8rem; }
+  .landing-footer { padding: 1.8rem .9rem 1rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; margin-bottom: 1.3rem; }
+  .footer-brand-col { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: .35rem; font-size: .7rem; }
+}
+
+@media (max-width: 400px) {
+  .landing-header { align-items: flex-start; }
+  .landing-nav { justify-content: flex-end; }
+  .landing-nav .theme-toggle { font-size: 0; width: 34px; height: 32px; padding: .35rem; }
+  .landing-nav .theme-toggle svg { width: 15px; height: 15px; }
+  .landing-nav .btn-cta-sm { font-size: 0; width: 34px; height: 32px; padding: .35rem; }
+  .landing-nav .btn-cta-sm svg { width: 15px; height: 15px; }
+  .hero-metrics { display: grid; grid-template-columns: 1fr 1fr; }
+  .metric-pill { text-align: center; min-width: 0; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand-col { grid-column: auto; }
+}
+
+@media (min-width: 1440px) {
+  .landing-hero { max-width: 980px; padding-top: 5.5rem; }
+  .landing-section { max-width: 1240px; }
+  .landing-footer { padding-left: 3rem; padding-right: 3rem; }
+}
+
+/* Landing page motion system: scroll reveals, gentle ambient glow and accessible reduced motion. */
+.landing-shell { position: relative; isolation: isolate; }
+.landing-shell::before,
+.landing-shell::after { content: ''; position: fixed; z-index: -1; width: 22rem; height: 22rem; border-radius: 50%; pointer-events: none; filter: blur(70px); opacity: .16; animation: ambientFloat 14s ease-in-out infinite alternate; }
+.landing-shell::before { top: 10%; left: -10rem; background: var(--accent); }
+.landing-shell::after { right: -10rem; top: 48%; background: #2563eb; animation-delay: -5s; }
+.scroll-reveal { opacity: 0; transform: translateY(22px) scale(.985); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1); }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.step-card.scroll-reveal:nth-child(2), .feature-card.scroll-reveal:nth-child(2), .rule-box.scroll-reveal:nth-child(2) { transition-delay: .08s; }
+.step-card.scroll-reveal:nth-child(3), .feature-card.scroll-reveal:nth-child(3), .rule-box.scroll-reveal:nth-child(3) { transition-delay: .16s; }
+.feature-card.scroll-reveal:nth-child(4) { transition-delay: .24s; }
+.feature-card.scroll-reveal:nth-child(5) { transition-delay: .32s; }
+.feature-card.scroll-reveal:nth-child(6) { transition-delay: .4s; }
+.landing-hero .hero-badge { animation: badgePulse 3s ease-in-out infinite; }
+.landing-header { animation: headerDrop .65s cubic-bezier(.2,.75,.25,1) both; }
+.landing-brand { transition: transform .25s ease, filter .25s ease; }
+.landing-brand:hover { transform: translateY(-2px) scale(1.02); filter: drop-shadow(0 5px 12px var(--accent-glow)); }
+.landing-hero h1 { animation: titleReveal .9s cubic-bezier(.2,.75,.25,1) .08s both; }
+.hero-sub { animation: fadeUp .8s ease-out .2s both; }
+.hero-actions .btn-cta-lg { animation: buttonPop .7s cubic-bezier(.2,.75,.25,1) .35s both; }
+.hero-actions .btn-secondary-lg { animation: buttonPop .7s cubic-bezier(.2,.75,.25,1) .45s both; }
+.landing-hero .hero-metrics { animation: fadeUp .8s ease-out .4s both; }
+.feature-icon, .step-num { transition: transform .25s ease, box-shadow .25s ease; }
+.feature-card:hover .feature-icon, .step-card:hover .step-num { transform: rotate(-5deg) scale(1.08); box-shadow: 0 0 18px var(--accent-glow); }
+@keyframes ambientFloat { from { transform: translate3d(0, -12px, 0) scale(.95); } to { transform: translate3d(25px, 22px, 0) scale(1.08); } }
+@keyframes badgePulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 7px var(--accent-glow); } }
+@keyframes headerDrop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes titleReveal { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes buttonPop { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .scroll-reveal { opacity: 1; transform: none; }
+}
+
+/* Trip form sizing fixes for narrow planner columns. */
+.input-with-btn input { min-width: 0; width: 100%; flex: 1 1 auto; }
+.input-with-btn select { width: auto; min-width: 0; flex: 0 0 72px; }
+
+@media (max-width: 860px) {
+  .planner-panel { overflow: visible; }
+  .form-card { width: 100%; min-width: 0; }
+  .field, .input-with-btn { min-width: 0; }
+  .input-with-btn select { flex-basis: 68px; }
+}
+
+@media (max-width: 420px) {
+  .input-with-btn { gap: .3rem; }
+  .input-with-btn select { flex-basis: 62px; padding-left: .35rem; padding-right: .25rem; font-size: .78rem; }
+  .input-with-btn input { font-size: .82rem; }
+  .planner-panel { padding-top: .85rem; }
+}

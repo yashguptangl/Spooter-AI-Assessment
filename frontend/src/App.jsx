@@ -229,8 +229,8 @@ export default function App() {
             }}
           />
         ) : <>
-        {/* Quick Statistics Strip */}
-        <section className="stats-strip">
+        {/* Quick Statistics Strip — only show after a route analysis result exists. */}
+        {result && <section className="stats-strip">
           <div className="stat-card">
             <div className="stat-icon">
               <Weight size={16} />
@@ -282,7 +282,7 @@ export default function App() {
               </div>
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* Planner + Map Split */}
         <div className="dashboard-grid">

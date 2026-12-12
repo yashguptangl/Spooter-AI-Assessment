@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowRight,
   ShieldCheck,
@@ -11,6 +11,7 @@ import {
   Moon,
   Facebook,
   Instagram,
+  Linkedin,
 } from 'lucide-react';
 import SpotterLogo from './SpotterLogo';
 
@@ -48,11 +49,32 @@ const FEATURES = [
 ];
 
 export default function LandingPage({ onLaunchApp, theme, setTheme }) {
+  useEffect(() => {
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px' }
+    );
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="landing-shell">
       {/* Header */}
       <header className="landing-header">
-        <SpotterLogo />
+        <div className="landing-brand" aria-label="Spotter.ai home">
+          <SpotterLogo />
+        </div>
         <nav className="landing-nav">
           <a href="#features">Features</a>
           <a href="#rules">Risk Rules</a>
@@ -100,20 +122,20 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
       </section>
 
       {/* How It Works */}
-      <section className="landing-section fade-up-delay">
+      <section className="landing-section fade-up-delay scroll-reveal" data-reveal>
         <h2 className="section-title">How Spotter Protects Every Load</h2>
         <div className="steps-grid">
-          <div className="step-card">
+          <div className="step-card scroll-reveal" data-reveal>
             <span className="step-num">01</span>
             <h3>Enter Trip &amp; Load</h3>
             <p>Set origin (with GPS or autocomplete), destination, departure time, and truck weight in lb, kg, or tons.</p>
           </div>
-          <div className="step-card">
+          <div className="step-card scroll-reveal" data-reveal>
             <span className="step-num">02</span>
             <h3>Analyze Weather at ETA</h3>
             <p>We sample every 10, 25, or 50 miles and fetch Open-Meteo forecasts for the exact hour your truck arrives.</p>
           </div>
-          <div className="step-card">
+          <div className="step-card scroll-reveal" data-reveal>
             <span className="step-num">03</span>
             <h3>Dispatch the Safest Route</h3>
             <p>Routes are ranked by fewest No Travel &amp; Severe miles, lowest average risk, and shortest travel time.</p>
@@ -122,13 +144,13 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
       </section>
 
       {/* Features */}
-      <section id="features" className="landing-section">
+      <section id="features" className="landing-section scroll-reveal" data-reveal>
         <h2 className="section-title">Built for Modern Fleet Dispatch</h2>
         <div className="features-grid">
           {FEATURES.map((f) => {
             const Icon = f.icon;
             return (
-              <div key={f.title} className="feature-card">
+              <div key={f.title} className="feature-card scroll-reveal" data-reveal>
                 <div className="feature-icon">
                   <Icon size={20} />
                 </div>
@@ -141,18 +163,18 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
       </section>
 
       {/* Risk Rules Summary */}
-      <section id="rules" className="landing-section">
+      <section id="rules" className="landing-section scroll-reveal" data-reveal>
         <h2 className="section-title">Exact Weather &amp; Load-Weight Rules</h2>
         <div className="rules-grid">
-          <div className="rule-box">
+          <div className="rule-box scroll-reveal" data-reveal>
             <h4>Wind Thresholds</h4>
             <p>&lt;25 mph Low • 25–34 Moderate • 35–44 High • 45–54 Severe • ≥55 No Travel</p>
           </div>
-          <div className="rule-box">
+          <div className="rule-box scroll-reveal" data-reveal>
             <h4>Rain &amp; Snow</h4>
             <p>Rain &gt;1.00 in/hr or Snow &gt;3.0 in/hr triggers No Travel automatically.</p>
           </div>
-          <div className="rule-box">
+          <div className="rule-box scroll-reveal" data-reveal>
             <h4>Heavy Load Escalation</h4>
             <p>45–54 mph + &gt;30,000 lb → No Travel • 35–44 mph + &gt;40,000 lb → Severe</p>
           </div>
@@ -160,7 +182,7 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
       </section>
 
       {/* Footer */}
-      <footer className="landing-footer">
+      <footer className="landing-footer scroll-reveal" data-reveal>
         <div className="footer-grid">
           <div className="footer-brand-col">
             <SpotterLogo size={26} />
@@ -169,7 +191,7 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
             </p>
             <div className="footer-socials">
               <a
-                href="https://www.facebook.com"
+                href="https://www.facebook.com/spotterai/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
@@ -178,13 +200,22 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
                 <Facebook size={16} />
               </a>
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/spotter.ai/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
                 className="social-btn"
               >
                 <Instagram size={16} />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/spotter-labs/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="social-btn"
+              >
+                <Linkedin size={16} />
               </a>
             </div>
           </div>

@@ -149,7 +149,6 @@ export default function TripForm({
               aria-label="Weight unit"
               value={form.weight_unit}
               onChange={handleChange('weight_unit')}
-              style={{ width: '74px', flexShrink: 0 }}
             >
               <option value="lb">lb</option>
               <option value="kg">kg</option>
