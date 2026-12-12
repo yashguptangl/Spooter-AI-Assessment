@@ -6,7 +6,6 @@ import {
   Route,
   Clock,
   Layers,
-  Database,
   Sun,
   Moon,
   Facebook,
@@ -40,11 +39,6 @@ const FEATURES = [
     icon: Layers,
     title: 'Live Trip Timeline',
     desc: 'Step-by-step checkpoint timeline highlighting severe weather zones, wind, rain, snow, and ETAs.',
-  },
-  {
-    icon: Database,
-    title: 'PostgreSQL / Supabase Ready',
-    desc: 'Persists analyzed trips to a real PostgreSQL database via Django ORM for fleet audit history.',
   },
 ];
 

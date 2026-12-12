@@ -10,7 +10,6 @@ from .services.osrm import fetch_three_routes
 from .services.geometry import sample_route_checkpoints
 from .services.weather import enrich_checkpoints_and_heatmap
 from .services.risk import summarize_route_risk, rank_routes
-from .models import TripSearch
 
 
 @api_view(["GET"])
@@ -124,20 +123,6 @@ def analyze_routes_view(request):
 
     ranked_routes = rank_routes(routes)
 
-    # Persist trip search to database (Supabase PostgreSQL or SQLite)
-    rec = ranked_routes[0]
-    TripSearch.objects.create(
-        origin_name=origin["display_name"],
-        destination_name=destination["display_name"],
-        departure_time=departure_dt,
-        load_weight_lb=load_weight,
-        interval_miles=interval_miles,
-        recommended_route_name=rec["name"],
-        recommended_distance_miles=rec["distance_miles"],
-        recommended_duration_minutes=rec["duration_minutes"],
-        recommended_avg_risk=rec["summary"]["avg_risk_score"],
-    )
-
     return Response(
         {
             "origin": origin,
@@ -151,24 +136,3 @@ def analyze_routes_view(request):
     )
 
 
-@api_view(["GET"])
-def trip_history_view(request):
-    """Return the 10 most recent analyzed trips from the database."""
-    trips = TripSearch.objects.all()[:10]
-    data = [
-        {
-            "id": t.id,
-            "origin_name": t.origin_name,
-            "destination_name": t.destination_name,
-            "departure_time": t.departure_time.isoformat(),
-            "load_weight_lb": t.load_weight_lb,
-            "interval_miles": t.interval_miles,
-            "recommended_route_name": t.recommended_route_name,
-            "recommended_distance_miles": t.recommended_distance_miles,
-            "recommended_duration_minutes": t.recommended_duration_minutes,
-            "recommended_avg_risk": t.recommended_avg_risk,
-            "created_at": t.created_at.isoformat(),
-        }
-        for t in trips
-    ]
-    return Response({"trips": data})

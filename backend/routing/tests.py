@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from django.test import TestCase
+from django.test import SimpleTestCase
 from rest_framework.test import APIClient
 
 from .services.risk import (
@@ -12,7 +12,7 @@ from .services.risk import (
 from .services.geometry import sample_route_checkpoints
 
 
-class RiskClassificationTests(TestCase):
+class RiskClassificationTests(SimpleTestCase):
     def test_wind_thresholds(self):
         self.assertEqual(classify_wind(24.9), "Low")
         self.assertEqual(classify_wind(25.0), "Moderate")
@@ -94,7 +94,7 @@ class RiskClassificationTests(TestCase):
         self.assertEqual(ranked[2]["id"], "r1")
 
 
-class GeometrySamplingTests(TestCase):
+class GeometrySamplingTests(SimpleTestCase):
     def test_sample_checkpoints_25_miles(self):
         coords = [[-87.6298, 41.8781], [-89.6501, 39.7817]]
         dep = datetime(2026, 12, 12, 8, 0, tzinfo=timezone.utc)
@@ -105,7 +105,7 @@ class GeometrySamplingTests(TestCase):
         self.assertEqual(cps[-1]["eta_minutes"], 120.0)
 
 
-class ApiValidationTests(TestCase):
+class ApiValidationTests(SimpleTestCase):
     def setUp(self):
         self.client = APIClient()
 
