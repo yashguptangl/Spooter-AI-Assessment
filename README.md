@@ -1,4 +1,4 @@
-# Spotter — Weather-Aware Truck Routing
+# LoadGrid — Weather-Aware Truck Routing
 
 A full-stack **React.js + Django REST Framework** web application that helps truck drivers choose the safest route based on **real-time weather forecasts, truck load weight, and travel time**.
 
