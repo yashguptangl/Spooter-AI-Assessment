@@ -15,6 +15,7 @@ def geocode_location(query: str, limit: int = 5) -> list[dict]:
             "format": "json",
             "limit": limit,
             "addressdetails": 1,
+            "countrycodes": "in",
             "accept-language": "en",
         },
         headers=HEADERS,
@@ -28,6 +29,7 @@ def geocode_location(query: str, limit: int = 5) -> list[dict]:
                 "display_name": item.get("display_name", query),
                 "lat": float(item["lat"]),
                 "lon": float(item["lon"]),
+                "country": item.get("address", {}).get("country", ""),
             }
         )
     return results

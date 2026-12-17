@@ -66,6 +66,12 @@ export default function MapPanel({
 }) {
   const selectedRoute =
     routes?.find((r) => r.id === selectedRouteId) || routes?.[0] || null;
+  const corridorPoints = new Set(
+    selectedRoute?.checkpoints?.map((point) => `${point.lat.toFixed(3)}:${point.lon.toFixed(3)}`) || []
+  );
+  const corridorHeatmap = heatmap?.filter((point) =>
+    corridorPoints.has(`${point.lat.toFixed(3)}:${point.lon.toFixed(3)}`)
+  );
 
   return (
     <div className="map-area">
@@ -77,8 +83,8 @@ export default function MapPanel({
         </label>
       )}
       <MapContainer
-        center={[39.8283, -98.5795]}
-        zoom={4}
+        center={[22.5937, 78.9629]}
+        zoom={5}
         className="map-container"
         preferCanvas={true}
       >
@@ -106,7 +112,7 @@ export default function MapPanel({
             }}
           >
             <Popup>
-              <strong>Origin</strong>
+              <strong>Start</strong>
               <div>{previewOrigin.display_name}</div>
             </Popup>
           </CircleMarker>
@@ -124,7 +130,7 @@ export default function MapPanel({
             }}
           >
             <Popup>
-              <strong>Destination</strong>
+              <strong>Finish</strong>
               <div>{previewDest.display_name}</div>
             </Popup>
           </CircleMarker>
@@ -132,7 +138,7 @@ export default function MapPanel({
 
         {/* 0-48h Weather Heatmap along the trip corridor (layered smooth halos) */}
         {showHeatmap &&
-          heatmap?.map((pt, idx) => {
+          corridorHeatmap?.map((pt, idx) => {
             const hourData = pt.hours?.[forecastHour] || pt.hours?.[0];
             if (!hourData) return null;
             const color = RISK_COLORS[hourData.risk_level] || '#22c55e';
@@ -259,7 +265,7 @@ export default function MapPanel({
       </MapContainer>
 
       {/* 0-48 Hour Forecast Heatmap Slider */}
-      {heatmap && heatmap.length > 0 && (
+      {corridorHeatmap && corridorHeatmap.length > 0 && (
         <div className="heatmap-bar">
           <div className="heatmap-bar-top">
             <strong>

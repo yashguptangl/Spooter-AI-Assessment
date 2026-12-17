@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function SpotterLogo({ size = 28 }) {
+export default function LoadGridLogo({ size = 28 }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
       <svg
@@ -24,7 +24,7 @@ export default function SpotterLogo({ size = 28 }) {
           color: 'var(--text)',
         }}
       >
-        spotter<span style={{ color: 'var(--accent)' }}>.ai</span>
+        Load<span style={{ color: 'var(--accent)' }}>Grid</span>
       </span>
     </div>
   );

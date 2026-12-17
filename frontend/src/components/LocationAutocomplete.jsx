@@ -42,8 +42,9 @@ export default function LocationAutocomplete({
       setLoading(true);
       try {
         const results = await geocodeLocations(value);
-        setSuggestions(results);
-        setOpen(results.length > 0);
+        const indiaResults = results.filter((item) => !item.country || item.country.toLowerCase() === 'india');
+        setSuggestions(indiaResults);
+        setOpen(indiaResults.length > 0);
       } finally {
         setLoading(false);
       }

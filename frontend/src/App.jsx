@@ -18,7 +18,7 @@ import RouteCards from './components/RouteCards';
 import TripTimeline from './components/TripTimeline';
 import MapPanel from './components/MapPanel';
 import LandingPage from './components/LandingPage';
-import SpotterLogo from './components/SpotterLogo';
+import LoadGridLogo from './components/LoadGridLogo';
 import RiskRulesPage from './components/RiskRulesPage';
 
 function defaultDepartureLocal() {
@@ -36,8 +36,8 @@ function toPounds(value, unit) {
 
 export default function App() {
   const [form, setForm] = useState({
-    origin: 'Chicago, IL',
-    destination: 'Denver, CO',
+    origin: 'New Delhi, India',
+    destination: 'Mumbai, Maharashtra, India',
     departure_time: defaultDepartureLocal(),
     load_weight: 35000,
     weight_unit: 'lb',
@@ -118,7 +118,7 @@ export default function App() {
       <aside className="nav-sidebar">
         <div>
           <div className="brand" style={{ cursor: 'pointer' }} onClick={() => setPage('landing')}>
-            <SpotterLogo size={26} />
+            <LoadGridLogo size={26} />
           </div>
 
           <nav className="nav-links">

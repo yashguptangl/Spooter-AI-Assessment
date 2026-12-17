@@ -3,9 +3,9 @@ import { Navigation, Loader2, LocateFixed } from 'lucide-react';
 import LocationAutocomplete from './LocationAutocomplete';
 
 const PRESETS = [
-  { label: 'Chicago → Denver', origin: 'Chicago, IL', destination: 'Denver, CO' },
-  { label: 'Seattle → Salt Lake', origin: 'Seattle, WA', destination: 'Salt Lake City, UT' },
-  { label: 'Dallas → Atlanta', origin: 'Dallas, TX', destination: 'Atlanta, GA' },
+  { label: 'New Delhi → Mumbai', origin: 'New Delhi, India', destination: 'Mumbai, Maharashtra, India' },
+  { label: 'Bengaluru → Hyderabad', origin: 'Bengaluru, Karnataka, India', destination: 'Hyderabad, Telangana, India' },
+  { label: 'Kolkata → Chennai', origin: 'Kolkata, West Bengal, India', destination: 'Chennai, Tamil Nadu, India' },
 ];
 
 function toLocalInputString(date) {
@@ -65,8 +65,8 @@ export default function TripForm({
     <form className="form-card" onSubmit={onSubmit}>
       <LocationAutocomplete
         id="origin"
-        label="Origin"
-        placeholder="e.g. Chicago, IL or lat, lon"
+        label="From"
+        placeholder="e.g. New Delhi, India"
         value={form.origin}
         onChange={(val) => setForm((prev) => ({ ...prev, origin: val }))}
         onSelectLocation={onOriginSelect}
@@ -87,8 +87,8 @@ export default function TripForm({
 
       <LocationAutocomplete
         id="destination"
-        label="Destination"
-        placeholder="Search city or address (e.g. Denver, CO)"
+        label="To"
+        placeholder="Search an Indian city or address"
         value={form.destination}
         onChange={(val) => setForm((prev) => ({ ...prev, destination: val }))}
         onSelectLocation={onDestinationSelect}

@@ -8,11 +8,8 @@ import {
   Layers,
   Sun,
   Moon,
-  Facebook,
-  Instagram,
-  Linkedin,
 } from 'lucide-react';
-import SpotterLogo from './SpotterLogo';
+import LoadGridLogo from './LoadGridLogo';
 
 const FEATURES = [
   {
@@ -66,8 +63,8 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
     <div className="landing-shell">
       {/* Header */}
       <header className="landing-header">
-        <div className="landing-brand" aria-label="Spotter.ai home">
-          <SpotterLogo />
+        <div className="landing-brand" aria-label="LoadGrid home">
+          <LoadGridLogo />
         </div>
         <nav className="landing-nav">
           <a href="#features">Features</a>
@@ -117,12 +114,12 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
 
       {/* How It Works */}
       <section className="landing-section fade-up-delay scroll-reveal" data-reveal>
-        <h2 className="section-title">How Spotter Protects Every Load</h2>
+        <h2 className="section-title">How LoadGrid Protects Every Load</h2>
         <div className="steps-grid">
           <div className="step-card scroll-reveal" data-reveal>
             <span className="step-num">01</span>
             <h3>Enter Trip &amp; Load</h3>
-            <p>Set origin (with GPS or autocomplete), destination, departure time, and truck weight in lb, kg, or tons.</p>
+            <p>Set the trip locations with GPS or autocomplete, departure time, and truck weight in lb, kg, or tons.</p>
           </div>
           <div className="step-card scroll-reveal" data-reveal>
             <span className="step-num">02</span>
@@ -179,39 +176,10 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
       <footer className="landing-footer scroll-reveal" data-reveal>
         <div className="footer-grid">
           <div className="footer-brand-col">
-            <SpotterLogo size={26} />
+            <LoadGridLogo size={26} />
             <p className="footer-tagline">
               AI-powered tools for modern freight brokers, carriers &amp; drivers.
             </p>
-            <div className="footer-socials">
-              <a
-                href="https://www.facebook.com/spotterai/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="social-btn"
-              >
-                <Facebook size={16} />
-              </a>
-              <a
-                href="https://www.instagram.com/spotter.ai/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="social-btn"
-              >
-                <Instagram size={16} />
-              </a>
-              <a
-                href="https://www.linkedin.com/company/spotter-labs/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="social-btn"
-              >
-                <Linkedin size={16} />
-              </a>
-            </div>
           </div>
 
           <div className="footer-col">
@@ -223,23 +191,10 @@ export default function LandingPage({ onLaunchApp, theme, setTheme }) {
             </button>
           </div>
 
-          <div className="footer-col">
-            <h4>Legal</h4>
-            <a href="https://spotter.ai/privacy-policy" target="_blank" rel="noreferrer">
-              Privacy Policy
-            </a>
-            <a href="https://spotter.ai/terms-and-services" target="_blank" rel="noreferrer">
-              Terms of Service
-            </a>
-            <a href="https://spotter.ai/ccpa" target="_blank" rel="noreferrer">
-              CCPA
-            </a>
-          </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 spotter.ai. All rights reserved.</span>
-          <span>251 Little Falls Dr, Wilmington, DE 19808</span>
+          <span>© 2026 LoadGrid. All rights reserved.</span>
         </div>
       </footer>
     </div>
